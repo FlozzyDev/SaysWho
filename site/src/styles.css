@@ -1,0 +1,63 @@
+@import "../../web/src/styles/tailwind.css";
+@source "./";
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 72px;
+}
+
+body {
+	font-size: 15px;
+}
+
+@layer components {
+	/* A page section's small number and name, e.g. "02 / THE PARTS". */
+	.kicker {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: var(--color-dim);
+	}
+
+	.display {
+		font-family: var(--font-display);
+		font-weight: 600;
+		line-height: 0.98;
+		letter-spacing: -0.005em;
+		text-transform: uppercase;
+	}
+
+	.prose-dim {
+		color: var(--color-dim);
+		line-height: 1.65;
+	}
+
+	.prose-dim strong {
+		color: var(--color-ink);
+		font-weight: 500;
+	}
+}
+
+@keyframes scan {
+	from {
+		transform: translateX(-100%);
+	}
+	to {
+		transform: translateX(100%);
+	}
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0.25;
+	}
+}
+
+/* The review screen sets h2 as a small label; on this site h2 is a real heading. */
+@layer base {
+	h2 {
+		font-family: var(--font-display);
+		letter-spacing: 0;
+	}
+}

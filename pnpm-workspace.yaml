@@ -1,0 +1,6 @@
+packages:
+  - api
+  - e2e
+  - pipeline
+  - site
+  - web

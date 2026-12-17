@@ -1,0 +1,22 @@
+services:
+  engine:
+    build: ./engine
+    image: atp-engine
+    ports:
+      - "127.0.0.1:5005:5005"
+    volumes:
+      - ./engine:/app
+      - ./data:/data
+      - models:/root/.cache
+    environment:
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  models:

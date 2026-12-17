@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "@fontsource-variable/tektur";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/*
+ * The look: a dark instrument. The chrome is black, white and grey; colour always means a speaker
+ * (or a kind of difference in the word diff). Corners are square, lines are one pixel, headings and
+ * labels are set in Tektur, numbers in Geist Mono.
+ */
+@theme {
+	--font-sans: "Geist Variable", system-ui, "Segoe UI", sans-serif;
+	--font-display: "Tektur Variable", "Geist Variable", system-ui, sans-serif;
+	--font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Mono", monospace;
+
+	--color-bg: #05070b;
+	--color-panel: #0a0d13;
+	--color-raised: #10141c;
+	--color-line: #1d2330;
+	--color-edge: #343d50;
+	--color-ink: #eef1f6;
+	--color-dim: #8a94a6;
+	--color-faint: #515b6e;
+	--color-accent: #ffffff;
+	--color-good: #7cf2a0;
+	--color-warn: #ffc247;
+	--color-bad: #ff6b6b;
+	--color-speaker-1: #35e0ff;
+	--color-speaker-2: #ff8a3d;
+	--color-speaker-3: #9cf25a;
+	--color-speaker-4: #ff5fa8;
+	--color-speaker-5: #a78bfa;
+	--color-speaker-6: #ffd84a;
+	--color-speaker-7: #2fd6a8;
+	--color-speaker-8: #ff7a7a;
+	--color-unassigned: #6b7280;
+	/* Word diff marks: each also has its own line style, so none depends on colour alone. */
+	--color-diff-wrong: #f5b748;
+	--color-diff-missed: #ff8a80;
+	--color-diff-extra: #5fd0f0;
+	--color-diff-speaker: #d59bf0;
+
+	--radius-xs: 0;
+	--radius-sm: 0;
+	--radius-md: 0;
+	--radius-lg: 0;
+	--radius-xl: 0;
+}
+
+html,
+body,
+#root {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	background-color: var(--color-bg);
+	/* A faint dot grid, like the graticule of a scope. */
+	background-image: radial-gradient(circle at 1px 1px, #151a25 1px, transparent 0);
+	background-size: 28px 28px;
+	background-attachment: fixed;
+	color: var(--color-ink);
+	font: 14px / 1.55 var(--font-sans);
+	font-feature-settings: "ss01", "cv11";
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background: #ffffff;
+	color: #05070b;
+}
+
+* {
+	scrollbar-color: var(--color-edge) transparent;
+	scrollbar-width: thin;
+}
+
+@layer base {
+	h1 {
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		line-height: 1.1;
+	}
+
+	h2,
+	th {
+		font-family: var(--font-mono);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	button,
+	select,
+	summary {
+		cursor: pointer;
+	}
+
+	button:disabled {
+		cursor: not-allowed;
+		opacity: 0.4;
+	}
+
+	input,
+	select,
+	textarea {
+		font-family: var(--font-mono);
+		font-size: 12.5px;
+		color-scheme: dark;
+	}
+
+	input:not([type="checkbox"]):not([type="file"]),
+	select,
+	textarea {
+		min-height: 30px;
+		border-color: var(--color-edge);
+	}
+
+	input[type="checkbox"] {
+		appearance: none;
+		width: 14px;
+		height: 14px;
+		border: 1px solid var(--color-edge);
+		background: var(--color-bg);
+		display: inline-grid;
+		place-content: center;
+	}
+
+	input[type="checkbox"]:checked {
+		border-color: var(--color-ink);
+	}
+
+	input[type="checkbox"]:checked::before {
+		content: "";
+		width: 8px;
+		height: 8px;
+		background: var(--color-ink);
+	}
+
+	:focus-visible {
+		outline: 1px solid var(--color-ink);
+		outline-offset: 2px;
+	}
+
+	td,
+	.tabular-nums {
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+@layer components {
+	/* Small capitals in mono: field names, axis names, section names. */
+	.label {
+		font-family: var(--font-mono);
+		font-size: 10.5px;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--color-dim);
+	}
+
+	/* A panel with a bracket in each corner. */
+	.hud {
+		position: relative;
+		--tick: 9px;
+		--tick-color: var(--color-dim);
+	}
+
+	.hud::before,
+	.hud::after {
+		content: "";
+		position: absolute;
+		inset: -1px;
+		pointer-events: none;
+		z-index: 1;
+	}
+
+	.hud::before {
+		background:
+			linear-gradient(var(--tick-color), var(--tick-color)) top left / var(--tick) 1px,
+			linear-gradient(var(--tick-color), var(--tick-color)) top left / 1px var(--tick),
+			linear-gradient(var(--tick-color), var(--tick-color)) top right / var(--tick) 1px,
+			linear-gradient(var(--tick-color), var(--tick-color)) top right / 1px var(--tick);
+		background-repeat: no-repeat;
+	}
+
+	.hud::after {
+		background:
+			linear-gradient(var(--tick-color), var(--tick-color)) bottom left / var(--tick) 1px,
+			linear-gradient(var(--tick-color), var(--tick-color)) bottom left / 1px var(--tick),
+			linear-gradient(var(--tick-color), var(--tick-color)) bottom right / var(--tick) 1px,
+			linear-gradient(var(--tick-color), var(--tick-color)) bottom right / 1px var(--tick);
+		background-repeat: no-repeat;
+	}
+
+	/* The two buttons: a quiet outlined one and a solid one for the main action of a form. */
+	.btn,
+	.btn-solid {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 30px;
+		padding: 0 14px;
+		border: 1px solid var(--color-edge);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-ink);
+		transition:
+			background-color 120ms,
+			border-color 120ms,
+			color 120ms;
+	}
+
+	.btn:hover:not(:disabled) {
+		border-color: var(--color-ink);
+		background: var(--color-raised);
+	}
+
+	.btn-solid {
+		border-color: var(--color-ink);
+		background: var(--color-ink);
+		color: var(--color-bg);
+		font-weight: 600;
+	}
+
+	.btn-solid:hover:not(:disabled) {
+		background: transparent;
+		color: var(--color-ink);
+	}
+
+	/* A round transport button. */
+	.play {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		border: 1px solid currentColor;
+		border-radius: 999px;
+		transition:
+			background-color 120ms,
+			color 120ms;
+	}
+
+	.play svg {
+		width: 38%;
+		height: 38%;
+		fill: currentColor;
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	main > * {
+		animation: rise 360ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	}
+}

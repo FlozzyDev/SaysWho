@@ -1,0 +1,28 @@
+{
+	"name": "audio-transcription-pipeline",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@10.16.1",
+	"scripts": {
+		"check": "biome check . && pnpm --filter pipeline test && pnpm --filter api test && pnpm --filter web exec tsc --noEmit && pnpm --filter web test && uv run --project engine ruff check engine scripts && uv run --project engine ruff format --check engine scripts && uv run --project engine pytest engine/tests/unit -q",
+		"test:container": "docker compose run --rm engine pytest tests/container -q",
+		"test:pipeline": "pnpm --filter pipeline exec vitest run --config vitest.live.config.js",
+		"test:web": "pnpm --filter e2e test",
+		"engine:up": "docker compose up -d --build engine",
+		"fixtures": "uv run --project engine python scripts/make_fixtures.py",
+		"testset:phone": "docker compose run --rm -v ./scripts:/scripts:ro engine python /scripts/make_phone_calls.py",
+		"testset:long": "docker compose run --rm -v ./scripts:/scripts:ro engine python /scripts/make_long.py",
+		"testset:ami": "uv run --project engine python -I scripts/fetch/ami.py && docker compose run --rm -v ./scripts:/scripts:ro engine python /scripts/testset/ami_excerpts.py",
+		"process": "node pipeline/bin/process.js",
+		"enroll": "node pipeline/bin/enroll.js",
+		"score": "node pipeline/bin/score.js",
+		"analyze": "node pipeline/bin/analyze.js",
+		"testset": "node pipeline/bin/testset.js",
+		"api": "node api/src/server.js",
+		"web": "pnpm --filter web dev",
+		"dev": "node scripts/dev.js"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11"
+	}
+}

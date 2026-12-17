@@ -1,0 +1,20 @@
+{
+	"files": {
+		"includes": ["**", "!data", "!engine", "!**/*.md", "!**/dist", "!e2e/test-results"]
+	},
+	"formatter": {
+		"indentStyle": "tab",
+		"lineWidth": 120
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "single",
+			"semicolons": "asNeeded"
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	}
+}

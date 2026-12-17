@@ -1,0 +1,33 @@
+{
+	"name": "pipeline",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./analysis": "./src/analysis.js",
+		"./bank": "./src/bank.js",
+		"./data": "./src/data.js",
+		"./engine": "./src/engine.js",
+		"./enroll": "./src/enroll.js",
+		"./golden": "./src/golden.js",
+		"./importTruth": "./src/importTruth.js",
+		"./goldenEdit": "./src/goldenEdit.js",
+		"./hints": "./src/hints.js",
+		"./score": "./src/score.js",
+		"./run": "./src/run.js",
+		"./store": "./src/store.js",
+		"./tasks": "./src/analysis/tasks.js"
+	},
+	"bin": {
+		"process": "bin/process.js"
+	},
+	"scripts": {
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"vitest": "5.1.2"
+	},
+	"dependencies": {
+		"better-sqlite3": "13.2.0",
+		"sqlite-vec": "0.1.9"
+	}
+}
