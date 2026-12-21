@@ -1,6 +1,6 @@
 {
 	// The project site: static files only, no Worker code.
-	"name": "audio-transcription-pipeline",
+	"name": "sayswho",
 	"compatibility_date": "2025-06-01",
 	"assets": {
 		"directory": "./dist",

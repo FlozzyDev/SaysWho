@@ -78,7 +78,7 @@ export default function Setup() {
 
 					<Step id="clone" n={2} title="Clone and install">
 						<Code>{`git clone ${REPO_URL}.git
-cd audio-transcription-pipeline
+cd SaysWho
 pnpm install`}</Code>
 					</Step>
 

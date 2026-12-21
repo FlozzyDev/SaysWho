@@ -1,10 +1,10 @@
-# Audio Transcription Pipeline
+# SaysWho
 
 A local tool that takes a recording of 1 to 4 people speaking English and gives back a transcript with a speaker on every word. It remembers the voices it has heard, so the next recording with the same person is labelled with their name.
 
 Everything runs on your own machine: the speech models in a Docker container on an NVIDIA GPU, the pipeline and the review screen in Node. No audio leaves the computer.
 
-**[See it on the project site](https://audio-transcription-pipeline.flozzydev.workers.dev)**: an overview, how each part works, the features with pictures, and a setup guide.
+**[See it on the project site](https://sayswho.flozzydev.workers.dev)**: an overview, how each part works, the features with pictures, and a setup guide.
 
 ![A two-minute conversation of four voices: its scores, a 3D view with one row of bars per speaker, and the waveform with speaker regions](docs/images/recording.jpg)
 

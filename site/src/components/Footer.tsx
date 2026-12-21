@@ -9,9 +9,7 @@ export default function Footer() {
 				<div>
 					<p className="flex items-center gap-3">
 						<Mark />
-						<span className="font-display text-[14px] font-semibold uppercase tracking-[0.08em]">
-							Audio Transcription Pipeline
-						</span>
+						<span className="font-display text-[14px] font-semibold uppercase tracking-[0.08em]">SaysWho</span>
 					</p>
 					<p className="prose-dim mt-4 max-w-[380px] text-[13.5px]">
 						Speaker-labelled transcripts with a memory for voices. Open source, and it runs on your own machine.
